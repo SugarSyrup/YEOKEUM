@@ -1,0 +1,16 @@
+packages:
+  - apps/*
+  - packages/*
+
+# React는 Expo가 지원하는 버전에 맞춘다. Expo SDK를 올릴 때 함께 바꾼다.
+catalog:
+  '@types/node': ^22.0.0
+  '@types/react': ~19.3.0
+  '@types/react-dom': ~19.3.0
+  react: 19.3.0
+  react-dom: 19.3.0
+  typescript: ~6.0.3
+  vite: ^8.4.6
+  vitest: ^5.1.2
+
+onlyBuiltDependencies: []

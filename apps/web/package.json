@@ -1,0 +1,23 @@
+{
+  "name": "@yeokeum/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@yeokeum/core": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

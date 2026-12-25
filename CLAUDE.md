@@ -1,4 +1,8 @@
-# 엮음
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 엮음
 
 긴 글을 쓰는 작가를 위한 글쓰기·퇴고 도구. 웹, Electron, React Native로 만들고 앱스토어와 플레이스토어에 공개한다. 사용자와의 대화와 문서, UI 문구는 한국어로 쓴다.
 
@@ -40,6 +44,14 @@ packages/tokens          색, 글꼴, 간격
 
 T0에서 web, desktop, mobile과 `packages/core`를 만들고, 나머지는 필요한 작업에서 만든다. 모노레포 규칙은 `docs/06-engineering.md`에 있다. 라이브러리를 추가할 때는 현재 버전과 서로의 호환성을 공식 문서에서 확인한다.
 
+## 구조의 핵심
+
+- **장이 기본 단위다.** 부와 장은 Heading이 아니라 별도 문서이고, 본문은 장마다 ProseMirror JSON으로 저장한다. 에디터에는 현재 장만 올린다.
+- **교정부호는 본문 안에 mark, atom 노드, 문단 속성으로 저장한다.** 같은 `id`는 함께 반영하거나 취소한다. 부호 18종은 따로 구현하지 않고 삽입, 삭제, 문단 분리, 문단 병합, 이동, 서식 변경의 여섯 동작을 조합한다.
+- **하이라이트는 본문에 `annotationId`만 두고, 내용은 `Annotation` 테이블에 둔다.**
+- **동기화는 `version` 번호로 충돌을 찾는다.** CRDT는 쓰지 않는다.
+- **RN과 WebView는 명령과 선택 상태만 주고받는다.** 키 입력마다 본문 전체를 보내지 않는다.
+
 ## 반드시 지킬 것
 
 - **원고를 잃지 않는다.** 기기에 먼저 저장한다. 충돌하면 덮어쓰지 않고 두 본문을 모두 남긴다.
@@ -67,9 +79,32 @@ T0에서 web, desktop, mobile과 `packages/core`를 만들고, 나머지는 필�
 - 완료 조건을 실제로 확인한 뒤에만 `[x]`로 바꾼다. 실제 휴대폰이나 스토어 계정이 필요한 확인은 직접 했다고 적지 말고, 사용자에게 확인할 순서를 알려 준다.
 - T1~T4의 결과와 측정값은 `docs/08-decisions.md`에 적는다. T4가 기준에 못 미치면 다음 단계로 가지 말고 사용자와 대안을 정한다.
 - 화면을 만들기 전에 `docs/09-design.md`에서 저장한 디자인을 찾는다. 없으면 `/design-pull`을 제안한다.
+- 피그마와 기획 문서가 다르면 동작은 기획 문서를, 모양은 피그마를 따른다.
 - 문서와 다르게 만들어야 하면 먼저 이유를 설명하고, 정해지면 해당 문서도 고친다.
-- 커밋과 푸시는 사용자가 요청할 때 한다.
+- 작업 브랜치의 커밋, 푸시, PR은 아래 흐름대로 한다. `main`과 `develop`에는 직접 푸시하지 않는다.
+
+### 이슈에서 병합까지
+
+1. 작업을 시작할 때 이슈를 하나 만든다. 제목은 `[T0-1] 모노레포 기반`처럼 쓰고 `.github/ISSUE_TEMPLATE/`의 양식을 채운다.
+2. 최신 `develop`에서 `feat#01` 브랜치를 만든다. 숫자는 이슈 번호를 두 자리로 적는다. 셸에서는 따옴표로 감싼다.
+3. 완료 조건을 확인한 뒤 `develop`으로 PR을 만들고 `.github/pull_request_template.md`의 양식을 채운다.
+4. 검토와 병합은 사용자가 한다. Claude는 병합하지 않는다. 고칠 점은 같은 브랜치에 더 올린다.
+5. 사용자가 병합했다고 알려 주면 이슈를 닫는다. `develop`에 병합할 때는 이슈가 자동으로 닫히지 않는다.
+6. 단계가 끝나면 `develop`에서 `main`으로 PR을 만든다. 이것도 사용자가 병합한다.
 
 ## 명령
 
-아직 없다. T0에서 설치, 실행, 테스트, 타입 검사 명령을 만들고 이 자리에 적는다.
+Node는 `.nvmrc`, pnpm은 `package.json`의 `packageManager`에 적힌 버전을 쓴다.
+
+| 할 일 | 명령 |
+| --- | --- |
+| 설치 | `pnpm install` |
+| 설치, 타입 검사, 테스트, 빌드, React 버전 확인 | `pnpm check` |
+| 타입 검사 | `pnpm typecheck` |
+| 전체 테스트 | `pnpm test` |
+| 테스트 파일 하나 | `pnpm --filter @yeokeum/core exec vitest run src/count-characters.test.ts` |
+| 이름으로 테스트 하나 | `pnpm --filter @yeokeum/core exec vitest run -t '줄바꿈은 세지 않는다'` |
+| 빌드 | `pnpm build` |
+| 앱 하나만 빌드 | `pnpm turbo run build --filter=@yeokeum/web` |
+
+앱별 실행 명령은 T0-2에서 확인하고 적는다.
