@@ -10,9 +10,11 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 
-await app.whenReady();
-await createWindow();
+// 최상위에서 await하면 안 된다. Electron은 이 파일을 모두 읽은 뒤에 ready를 알린다.
+void app.whenReady().then(async () => {
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) void createWindow();
+  });
 
-app.on('activate', () => {
-  if (BrowserWindow.getAllWindows().length === 0) void createWindow();
+  await createWindow();
 });
