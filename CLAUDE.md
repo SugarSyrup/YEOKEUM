@@ -107,4 +107,11 @@ Node는 `.nvmrc`, pnpm은 `package.json`의 `packageManager`에 적힌 버전을
 | 빌드 | `pnpm build` |
 | 앱 하나만 빌드 | `pnpm turbo run build --filter=@yeokeum/web` |
 
-앱별 실행 명령은 T0-2에서 확인하고 적는다.
+| 앱 | 실행 명령 |
+| --- | --- |
+| 웹 | `pnpm --filter @yeokeum/web dev` |
+| Electron | `pnpm turbo run build --filter=@yeokeum/desktop && pnpm --filter @yeokeum/desktop start` |
+| 모바일(Android 에뮬레이터) | `pnpm --filter @yeokeum/mobile start --android` |
+| 모바일(iOS 시뮬레이터) | `pnpm --filter @yeokeum/mobile start --ios` |
+
+Electron은 빌드한 파일을 열므로 코드를 고치면 다시 빌드한다. 설치 뒤 처음 실행할 때는 실행 파일을 내려받는다. iOS 시뮬레이터를 처음 켠 직후에는 앱을 여는 데 시간이 초과될 수 있으므로, 조금 기다렸다가 다시 실행한다.
