@@ -1,0 +1,19 @@
+{
+  "name": "yeokeum",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "check": "pnpm install --frozen-lockfile && turbo run typecheck test build && pnpm check:react",
+    "check:react": "node scripts/check-react.mjs",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "build": "turbo run build"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17"
+  }
+}
