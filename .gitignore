@@ -1,0 +1,31 @@
+.DS_Store
+node_modules/
+.turbo/
+*.tsbuildinfo
+*.log
+
+# 빌드 결과
+dist/
+out/
+release/
+coverage/
+
+# Expo와 네이티브
+.expo/
+expo-env.d.ts
+apps/mobile/ios/
+apps/mobile/android/
+
+# 비밀 값
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# 개인 설정
+.claude/settings.local.json
