@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc",
-    "build": "vite build"
+    "build": "vite build",
+    "measure": "node scripts/measure-typing.mjs"
   },
   "dependencies": {
     "@yeokeum/core": "workspace:*",
