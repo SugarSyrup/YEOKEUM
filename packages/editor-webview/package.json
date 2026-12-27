@@ -1,0 +1,27 @@
+{
+  "name": "@yeokeum/editor-webview",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/messages.ts",
+    "./html": {
+      "types": "./html.d.ts",
+      "default": "./dist/html.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@yeokeum/editor": "workspace:*"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

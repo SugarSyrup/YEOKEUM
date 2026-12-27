@@ -5,7 +5,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./testing/latency": "./src/testing/latency.ts",
+    "./testing/sample": "./src/testing/sample.ts"
   },
   "scripts": {
     "typecheck": "tsc",

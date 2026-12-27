@@ -10,10 +10,14 @@
   },
   "dependencies": {
     "@yeokeum/core": "workspace:*",
+    "@yeokeum/editor": "workspace:*",
+    "@yeokeum/editor-webview": "workspace:*",
     "expo": "~58.1.5",
     "expo-status-bar": "~58.0.6",
     "react": "catalog:",
-    "react-native": "0.88.2"
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-webview": "14.0.1"
   },
   "devDependencies": {
     "@types/react": "catalog:",
