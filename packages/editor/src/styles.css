@@ -1,0 +1,45 @@
+/* 색은 T5-2에서 packages/tokens의 값으로 바꾼다. */
+.ProseMirror {
+  --proof-remove: #c2362b;
+  --proof-add: #2563c9;
+}
+
+.ProseMirror del[data-proof-id] {
+  color: var(--proof-remove);
+  text-decoration: line-through;
+}
+
+.ProseMirror ins[data-proof-id] {
+  color: var(--proof-add);
+  text-decoration: none;
+}
+
+.ProseMirror[data-mode='revise'] {
+  cursor: text;
+}
+
+/* 자리를 차지하지 않아 줄이 밀리지 않는다. */
+.proof-caret {
+  position: relative;
+  pointer-events: none;
+}
+
+.proof-caret::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -1px;
+  height: 1.2em;
+  border-left: 2px solid currentColor;
+  animation: proof-caret-blink 1.1s steps(1) infinite;
+}
+
+@keyframes proof-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ProseMirror:focus {
+  outline: none;
+}

@@ -87,6 +87,9 @@ importers:
       '@yeokeum/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@yeokeum/editor':
+        specifier: workspace:*
+        version: link:../../packages/editor
       react:
         specifier: 'catalog:'
         version: 19.3.0
