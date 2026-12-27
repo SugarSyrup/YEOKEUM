@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.8;
+  -webkit-text-size-adjust: 100%;
+}
+
+.ProseMirror {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 16px 20px;
+}

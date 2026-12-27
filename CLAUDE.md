@@ -114,5 +114,8 @@ Node는 `.nvmrc`, pnpm은 `package.json`의 `packageManager`에 적힌 버전을
 | Electron | `pnpm turbo run build --filter=@yeokeum/desktop && pnpm --filter @yeokeum/desktop start` |
 | 모바일(Android 에뮬레이터) | `pnpm --filter @yeokeum/mobile start --android` |
 | 모바일(iOS 시뮬레이터) | `pnpm --filter @yeokeum/mobile start --ios` |
+| 모바일(실제 휴대폰) | `pnpm --filter @yeokeum/mobile start`를 실행하고 같은 와이파이의 Expo Go로 QR 코드를 읽는다 |
+
+모바일은 `packages/editor-webview`의 빌드 결과를 싣는다. 처음 실행하기 전과 에디터를 고친 뒤에 `pnpm turbo run build --filter=@yeokeum/editor-webview`를 실행한다.
 
 Electron은 빌드한 파일을 열므로 코드를 고치면 다시 빌드한다. 설치 뒤 처음 실행할 때는 실행 파일을 내려받는다. iOS 시뮬레이터를 처음 켠 직후에는 앱을 여는 데 시간이 초과될 수 있으므로, 조금 기다렸다가 다시 실행한다.

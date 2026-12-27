@@ -1,4 +1,4 @@
-import type { JSONContent } from '@yeokeum/editor';
+import type { JSONContent } from '@tiptap/core';
 
 const shortSample = [
   '흩어진 글을 한권으로 엮는다. 밖에서 적어 둔 메모를 옆에 띄워 놓고 이어서 쓴다.',
@@ -8,11 +8,15 @@ const shortSample = [
 
 const PARAGRAPH_LENGTH = 250;
 
-/** 주소의 ?chars=50000으로 긴 문서를, &proofs로 문단마다 부호가 두 개 있는 문서를 연다. */
-export function createSample(search: string): JSONContent {
-  const params = new URLSearchParams(search);
-  const characters = Number(params.get('chars') ?? 0);
-  const withProofs = params.has('proofs');
+export interface SampleOptions {
+  /** 글자 수. 비우면 짧은 예문을 만든다. */
+  characters?: number;
+  /** 문단마다 부호를 두 개씩 넣는다. */
+  withProofs?: boolean;
+}
+
+/** 에디터를 시험할 때 쓰는 문서 */
+export function createSample({ characters = 0, withProofs = false }: SampleOptions = {}): JSONContent {
   if (!characters) return createDocument(shortSample.map((text) => [{ type: 'text', text }]));
 
   const sentences = `${shortSample[0]} ${shortSample[1]} `;

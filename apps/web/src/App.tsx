@@ -8,11 +8,13 @@ import {
   type Editor,
 } from '@yeokeum/editor';
 import '@yeokeum/editor/styles.css';
+import { measureLatency, type LatencyMeter } from '@yeokeum/editor/testing/latency';
+import { createSample } from '@yeokeum/editor/testing/sample';
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { measureLatency, type LatencyMeter } from './latency';
-import { createSample } from './sample';
 
-const content = createSample(window.location.search);
+// 주소에 ?chars=50000을 붙이면 긴 문서를, &proofs를 더하면 부호가 많은 문서를 연다.
+const params = new URLSearchParams(window.location.search);
+const content = createSample({ characters: Number(params.get('chars') ?? 0), withProofs: params.has('proofs') });
 
 /** 에디터 검증(T2~T4)용 화면. 실제 집필·퇴고 화면은 2단계부터 만든다. */
 export function App() {
