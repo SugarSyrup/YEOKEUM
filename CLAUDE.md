@@ -106,6 +106,7 @@ Node는 `.nvmrc`, pnpm은 `package.json`의 `packageManager`에 적힌 버전을
 | 이름으로 테스트 하나 | `pnpm --filter @yeokeum/core exec vitest run -t '줄바꿈은 세지 않는다'` |
 | 빌드 | `pnpm build` |
 | 앱 하나만 빌드 | `pnpm turbo run build --filter=@yeokeum/web` |
+| 5만 자 문서의 입력 지연 측정(약 1분, Chrome 필요) | `pnpm turbo run build --filter=@yeokeum/web && pnpm --filter @yeokeum/web measure` |
 
 | 앱 | 실행 명령 |
 | --- | --- |
